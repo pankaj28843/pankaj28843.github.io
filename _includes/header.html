@@ -1,21 +1,13 @@
 <header class="site-header">
   <div class="shell">
-    <a class="logo" href="{{ "/" | relative_url }}">
-      <span class="logo-text">{{ site.title }}</span>
-    </a>
-    <button class="theme-toggle" type="button" aria-pressed="false">
-      <span class="theme-toggle-label" aria-hidden="true">Light</span>
-      <span class="sr-only">Toggle theme</span>
-    </button>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="nav-toggle-line"></span>
-      <span class="nav-toggle-line"></span>
-      <span class="nav-toggle-line"></span>
-      <span class="sr-only">Toggle navigation</span>
-    </button>
-    <nav id="site-nav" class="site-nav">
+    <a class="logo" href="{{ "/" | relative_url }}" aria-label="{{ site.title }}">Pankaj</a>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
       {% for item in site.data.navigation %}
-        <a href="{{ item.url | relative_url }}" class="nav-link">{{ item.title }}</a>
+        {% if item.external %}
+          <a href="{{ item.url }}" class="nav-link" target="_blank" rel="noreferrer">{{ item.title }}</a>
+        {% else %}
+          <a href="{{ item.url | relative_url }}" class="nav-link"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endif %}
       {% endfor %}
     </nav>
   </div>

@@ -3,67 +3,44 @@ layout: default
 title: "Home"
 ---
 
-<section class="shell hero">
-  <div class="hero-copy">
-    <p class="tag">Personal Blog</p>
-    <h1>Field notes on building thoughtful software and calmer product craft.</h1>
-    <p>{{ site.description }}</p>
-    <div class="hero-actions">
-      <a class="button primary" href="{{ "/archive/" | relative_url }}">Read the archive</a>
-      <a class="button secondary" href="{{ "/about/" | relative_url }}">About this blog</a>
-    </div>
-  </div>
-  <aside class="hero-card">
-    <h2>What I am writing about</h2>
-    <ul>
-      <li>Design decisions that scale with teams.</li>
-      <li>Engineering rituals that keep quality high.</li>
-      <li>Learning sprints, experiments, and retros.</li>
-    </ul>
-  </aside>
+<section class="shell home-intro" aria-labelledby="home-title">
+  <p class="eyebrow">Pankaj's field notes</p>
+  <h1 id="home-title">Building software, more deliberately.</h1>
+  <p>{{ site.description }} Notes on making work clearer, one small decision at a time.</p>
 </section>
 
-<section class="shell">
-  <h2 class="section-title">Latest entries</h2>
-  <div class="post-grid">
+<section class="shell post-list" aria-labelledby="posts-heading">
+  <div class="section-heading">
+    <h2 id="posts-heading">Posts</h2>
+    <p class="post-meta">{{ site.posts | size }} notes</p>
+  </div>
+  <div class="post-feed">
     {% if paginator %}
       {% assign feed_posts = paginator.posts %}
     {% else %}
       {% assign feed_posts = site.posts %}
     {% endif %}
     {% for post in feed_posts %}
-      <a class="post-card" href="{{ post.url | relative_url }}">
-        <span class="tag">{{ post.categories | first | default: "Essay" }}</span>
-        <h3>{{ post.title }}</h3>
-        <p class="post-meta">{{ post.date | date: "%B %d, %Y" }}</p>
-        <p>{{ post.excerpt | strip_html | truncate: 120 }}</p>
-      </a>
+      <article class="post-preview">
+        <p class="post-meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+          {% if post.categories %} · {{ post.categories | first | default: "Essay" }}{% endif %}
+        </p>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 160 }}</p>
+      </article>
     {% endfor %}
   </div>
 
   {% if paginator and paginator.total_pages > 1 %}
     <div class="pagination">
       {% if paginator.previous_page %}
-        <a class="button secondary" href="{{ paginator.previous_page_path | relative_url }}">&laquo; Newer</a>
+        <a class="button" href="{{ paginator.previous_page_path | relative_url }}">&laquo; Newer</a>
       {% endif %}
       <span class="post-meta">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
       {% if paginator.next_page %}
-        <a class="button secondary" href="{{ paginator.next_page_path | relative_url }}">Older &raquo;</a>
+        <a class="button" href="{{ paginator.next_page_path | relative_url }}">Older &raquo;</a>
       {% endif %}
     </div>
   {% endif %}
-</section>
-
-<section class="shell">
-  <h2 class="section-title">Explore topics</h2>
-  <div class="pill-grid">
-    {% assign tag_pairs = site.tags | sort %}
-    {% for tag in tag_pairs limit:10 %}
-      {% assign tag_name = tag[0] %}
-      {% assign tag_slug = tag_name | slugify %}
-      <a class="pill" href="{{ "/tags/" | append: tag_slug | append: "/" | relative_url }}">
-        {{ tag_name }}
-      </a>
-    {% endfor %}
-  </div>
 </section>

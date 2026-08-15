@@ -2,34 +2,39 @@
 layout: default
 ---
 
-<section class="shell content">
-  <p class="post-meta">
-    {{ page.date | date: "%B %d, %Y" }}
-    {% if page.updated %} · Updated {{ page.updated | date: "%B %d, %Y" }}{% endif %}
-    · {{ content | reading_time }}
-  </p>
-  <h1>{{ page.title }}</h1>
-  <div class="pill-row">
-    {% for category in page.categories %}
-      <span class="pill outline">{{ category }}</span>
-    {% endfor %}
-    {% for tag in page.tags %}
-      <span class="pill">{{ tag }}</span>
-    {% endfor %}
-  </div>
-  {% if page.toc %}
-    <div class="post-panel">
-      <h2>On this page</h2>
+<article class="shell content post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+      {% if page.updated %} · Updated {{ page.updated | date: "%B %d, %Y" }}{% endif %}
+      · {{ content | reading_time }}
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.categories or page.tags %}
+      <p class="post-taxonomy">
+        {% for category in page.categories %}Category: {{ category }}{% unless forloop.last and page.tags == empty %} · {% endunless %}{% endfor %}
+        {% for tag in page.tags %}Tag: {{ tag }}{% unless forloop.last %} · {% endunless %}{% endfor %}
+      </p>
+    {% endif %}
+  </header>
+
+  {% assign toc = content | toc_only %}
+  {% if page.toc and toc contains '<a' %}
+    <details class="post-toc">
+      <summary>On this page</summary>
       <div class="toc">
-        {{ content | toc_only }}
+        {{ toc }}
       </div>
-    </div>
+    </details>
   {% endif %}
-  {{ content }}
+
+  <div class="post-body">
+    {{ content }}
+  </div>
 
   {% if page.series %}
-    <div class="post-panel">
-      <h2>Series: {{ page.series }}</h2>
+    <section class="post-section" aria-labelledby="series-title">
+      <h2 id="series-title">Series: {{ page.series }}</h2>
       <ul class="taxonomy-list">
         {% assign series_posts = site.posts | where: "series", page.series %}
         {% for post in series_posts %}
@@ -39,7 +44,7 @@ layout: default
           </li>
         {% endfor %}
       </ul>
-    </div>
+    </section>
   {% endif %}
 
   {% if page.tags %}
@@ -59,8 +64,8 @@ layout: default
     {% endfor %}
 
     {% if related.size > 0 %}
-      <div class="post-panel">
-        <h2>Related posts</h2>
+      <section class="post-section" aria-labelledby="related-title">
+        <h2 id="related-title">Related posts</h2>
         <ul class="taxonomy-list">
           {% for post in related limit:3 %}
             <li>
@@ -69,11 +74,7 @@ layout: default
             </li>
           {% endfor %}
         </ul>
-      </div>
-    {% else %}
-      <div class="post-panel">
-        <p class="post-meta">More related posts coming soon.</p>
-      </div>
+      </section>
     {% endif %}
   {% endif %}
-</section>
+</article>
