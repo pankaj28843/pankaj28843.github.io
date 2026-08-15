@@ -3,16 +3,11 @@ layout: default
 title: "Home"
 ---
 
-<section class="shell home-intro" aria-labelledby="home-title">
-  <p class="eyebrow">Pankaj's field notes</p>
-  <h1 id="home-title">Building software, more deliberately.</h1>
-  <p>{{ site.description }} Notes on making work clearer, one small decision at a time.</p>
-</section>
-
 <section class="shell post-list" aria-labelledby="posts-heading">
+  {% assign post_count = site.posts | size %}
   <div class="section-heading">
-    <h2 id="posts-heading">Posts</h2>
-    <p class="post-meta">{{ site.posts | size }} notes</p>
+    <h1 id="posts-heading">Posts</h1>
+    <p class="post-meta">{{ post_count }} {% if post_count == 1 %}post{% else %}posts{% endif %}</p>
   </div>
   <div class="post-feed">
     {% if paginator %}
@@ -26,7 +21,7 @@ title: "Home"
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
           {% if post.categories %} · {{ post.categories | first | default: "Essay" }}{% endif %}
         </p>
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
         <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 160 }}</p>
       </article>
     {% endfor %}
